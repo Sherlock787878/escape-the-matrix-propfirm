@@ -1,0 +1,235 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!--</span></p>
+<p class="p1"><span class="s1">Escape The Matrix — Payment Page (fixed clipboard fallback)</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">IMPORTANT:</span></p>
+<p class="p1"><span class="s1">- Replace placeholder addresses (YOUR_..._ADDRESS) with your real wallet addresses.</span></p>
+<p class="p1"><span class="s1">- Place your logo file in the same folder and name it: Untitled design.png (or edit the &lt;img&gt; src accordingly).</span></p>
+<p class="p1"><span class="s1">- For clipboard copy to work reliably, host this page over HTTPS (GitHub Pages). If testing locally (file://) or inside a sandboxed iframe, clipboard access may be blocked by the browser.</span></p>
+<p class="p1"><span class="s1">--&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;title&gt;Escape The Matrix Prop Firm - Payment&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>:root{--accent:#00ff9d;--muted:#aab}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>body{margin:0;background:#000;color:#fff;font-family:Inter,system-ui,Arial;display:flex;flex-direction:column;align-items:center;gap:12px;padding:28px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.logo{width:140px;filter:drop-shadow(0 8px 20px rgba(0,255,150,0.08));}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>header{text-align:center}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>header h1{margin:6px 0;color:var(--accent);font-size:20px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>header p{margin:0;color:var(--muted);font-size:13px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;width:100%;max-width:1100px;margin-top:6px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 30px rgba(0,0,0,0.6)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.card h3{margin:0 0 8px 0;color:var(--accent)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.addr{background:#081018;padding:10px;border-radius:8px;font-family:monospace;word-break:break-all}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.qr{margin-top:10px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.actions{display:flex;gap:10px;align-items:center;margin-top:12px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn{background:linear-gradient(90deg,var(--accent),#00b3ff);border:none;padding:8px 12px;border-radius:10px;font-weight:700;color:#001;cursor:pointer}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>#notice{max-width:1100px;color:#ffd8b3;font-size:13px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>footer{color:var(--muted);font-size:13px;margin-top:6px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@media (max-width:420px){body{padding:12px}}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;header&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;img src="Untitled design.png" alt="Escape The Matrix Logo" class="logo" onerror="this.style.display='none'"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h1&gt;Escape The Matrix — Payment Portal&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;p&gt;Choose a wallet and copy the address or scan the QR. (Make sure to select correct network)&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div id="notice" role="status"&gt;Note: If "Copy" is blocked by your browser, use the manual copy fallback or host the site over HTTPS (GitHub Pages recommended).&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="grid"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h3&gt;USDT — ERC20 (Ethereum)&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="qr" id="qr-erc20"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="addr" id="addr-erc20"&gt;YOUR_ERC20_USDT_ADDRESS&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="actions"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn" data-target="addr-erc20" onclick="copyAddress('addr-erc20')"&gt;Copy Address&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn secondary" onclick="selectText('addr-erc20')"&gt;Select&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h3&gt;USDT — TRC20 (Tron)&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="qr" id="qr-trc20"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="addr" id="addr-trc20"&gt;YOUR_TRC20_USDT_ADDRESS&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="actions"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn" data-target="addr-trc20" onclick="copyAddress('addr-trc20')"&gt;Copy Address&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn secondary" onclick="selectText('addr-trc20')"&gt;Select&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h3&gt;BTC&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="qr" id="qr-btc"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="addr" id="addr-btc"&gt;YOUR_BTC_ADDRESS&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="actions"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn" data-target="addr-btc" onclick="copyAddress('addr-btc')"&gt;Copy Address&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn secondary" onclick="selectText('addr-btc')"&gt;Select&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h3&gt;ETH (Wallet)&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="qr" id="qr-eth"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="addr" id="addr-eth"&gt;YOUR_ETH_ADDRESS&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="actions"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn" data-target="addr-eth" onclick="copyAddress('addr-eth')"&gt;Copy Address&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn secondary" onclick="selectText('addr-eth')"&gt;Select&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;footer&gt;Hosting tip: upload this file + logo to a public GitHub repo and enable GitHub Pages (HTTPS). That will allow clipboard operations in most browsers.&lt;/footer&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Replace these placeholders with your real addresses</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const ADDRESSES = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>erc20: 'YOUR_ERC20_USDT_ADDRESS',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>trc20: 'YOUR_TRC20_USDT_ADDRESS',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>btc: 'YOUR_BTC_ADDRESS',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>eth: 'YOUR_ETH_ADDRESS'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Create QR images (use encodeURIComponent)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function renderQR(id, text){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const el = document.getElementById(id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(!el) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const safe = encodeURIComponent(text);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const src = `https://chart.googleapis.com/chart?cht=qr&amp;chs=240x240&amp;chl=${safe}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el.innerHTML = `&lt;img src="${src}" alt="QR code" style="width:160px;height:160px;border-radius:8px;" onerror="this.style.display='none'"/&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>renderQR('qr-erc20', ADDRESSES.erc20);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>renderQR('qr-trc20', ADDRESSES.trc20);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>renderQR('qr-btc', ADDRESSES.btc);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>renderQR('qr-eth', ADDRESSES.eth);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Primary copy with graceful fallback</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>async function copyAddress(id){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const el = document.getElementById(id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(!el) return alert('Address not found');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const text = el.innerText.trim();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Try modern Clipboard API (requires HTTPS / proper permissions)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>try{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(navigator.clipboard &amp;&amp; navigator.clipboard.writeText){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>await navigator.clipboard.writeText(text);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>showToast('Address copied to clipboard');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}catch(err){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>console.warn('Clipboard API failed or blocked:', err);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// fall through to legacy fallback</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Legacy fallback: create a temporary textarea, select, execCommand('copy')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const ta = document.createElement('textarea');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ta.value = text;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Prevent scrolling to bottom on iOS</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ta.style.position = 'fixed';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ta.style.top = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ta.style.left = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ta.style.width = '1px';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ta.style.height = '1px';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ta.style.padding = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ta.style.border = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ta.style.outline = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ta.style.boxShadow = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ta.style.background = 'transparent';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.body.appendChild(ta);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ta.focus();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ta.select();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>let ok = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>try{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ok = document.execCommand('copy');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}catch(e){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>console.warn('execCommand copy failed', e);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.body.removeChild(ta);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(ok){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>showToast('Address copied to clipboard');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Final fallback: show prompt for manual copy</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>try{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>window.prompt('Copy the address manually (Ctrl/Cmd+C):', text);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}catch(e){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>alert('Unable to copy automatically. Please copy the address manually: ' + text);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Helper to select text (useful if user wants to copy manually)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function selectText(id){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const el = document.getElementById(id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(!el) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const range = document.createRange();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>range.selectNodeContents(el);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const sel = window.getSelection();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>sel.removeAllRanges();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>sel.addRange(range);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Small toast (temporary message)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function showToast(msg){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const t = document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>t.innerText = msg;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>t.style.position = 'fixed';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>t.style.bottom = '20px';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>t.style.left = '50%';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>t.style.transform = 'translateX(-50%)';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>t.style.background = 'rgba(0,0,0,0.8)';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>t.style.color = '#fff';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>t.style.padding = '10px 14px';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>t.style.borderRadius = '10px';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>t.style.boxShadow = '0 8px 30px rgba(0,0,0,0.6)';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>t.style.zIndex = 9999;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.body.appendChild(t);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>setTimeout(()=&gt;{ t.style.transition = 'opacity 250ms'; t.style.opacity = '0'; }, 1600);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>setTimeout(()=&gt;{ document.body.removeChild(t); }, 2000);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Simple curiosity timer that restarts randomly</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>(function(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>let t = 1800; // seconds (30 minutes)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const timerEl = document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>timerEl.style.marginTop = '12px';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>timerEl.style.color = '#ffd8b3';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>timerEl.style.fontWeight = '700';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.body.appendChild(timerEl);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>setInterval(()=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const m = Math.floor(t/60); const s = t%60;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>timerEl.innerText = `Offer ends in ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>t--;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(t&lt;0) t = 60 + Math.floor(Math.random()*600);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>},1000);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>})();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
